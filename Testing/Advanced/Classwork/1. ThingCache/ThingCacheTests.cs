@@ -98,8 +98,8 @@ public class ThingCache_Should
         var actualThingOneFirstCall = thingCache.Get(thingIdOne);
         var actualThingTwoFirstCall = thingCache.Get(thingIdTwo);
         var actualThingOneSecondCall = thingCache.Get(thingIdOne);
-        
-        
+
+
         //Assert
         actualThingOneFirstCall.Should().BeEquivalentTo(thingOne);
         actualThingTwoFirstCall.Should().BeEquivalentTo(thingTwo);
@@ -114,20 +114,17 @@ public class ThingCache_Should
     {
         //Arrange
         A.CallTo(() => thingService.TryRead(thingId1, out thing1)).Returns(false);
-        
+
         //Act
         var firstCall = thingCache.Get(thingId1);
         var secondCall = thingCache.Get(thingId1);
-        
+
         //Assert
         A.CallTo(() => thingService.TryRead(thingId1, out thing1)).MustHaveHappened(2, Times.Exactly);
-
-
-
-
     }
-    
-    
+
+
+    //todo: закэшировав значение, из кэша возвращается тот же самый объект, который был закэширован.
 
     /** Проверки в тестах
      * Assert.AreEqual(expectedValue, actualValue);
